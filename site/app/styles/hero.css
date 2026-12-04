@@ -102,7 +102,7 @@
   .nav-links {
     gap: 16px;
   }
-  .nav-links a:not(:last-child) {
+  .nav-links a:not(:last-child):not(.nav-demo) {
     display: none;
   }
   .hero-visual .bx-mount {
