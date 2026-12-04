@@ -40,6 +40,7 @@ export default function SiteFooter() {
             <Link href="/features/protect-api-keys">Protect API keys</Link>
             <Link href="/best-clipboard-managers-for-mac">Best clipboard managers</Link>
             <Link href="/alternatives">Compare</Link>
+            <Link href="/demo">Live demo</Link>
             <Link href="/install">Install</Link>
             <Link href="/privacy">Privacy</Link>
             <a href={sourceUrl}>View source code</a>

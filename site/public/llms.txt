@@ -1,0 +1,26 @@
+# On Hand
+
+> On Hand is a free, open-source (MIT) clipboard manager for Mac (macOS 14 or later, Apple silicon and Intel). Press ⌘⇧Space to search everything you've copied: text, links, and the words inside screenshots. History stays on your Mac. It skips passwords and doesn't save API keys, card numbers, or Social Security numbers.
+
+- Download: https://onhandformac.com/download
+- Homebrew: `brew install --cask coreyhaines31/tap/onhand`
+- Source code: https://github.com/coreyhaines31/onhand
+
+## Try it
+
+- [Live demo](https://onhandformac.com/demo): an interactive web copy of the On Hand panel on made-up sample history. Search it (including text inside a sample screenshot), switch between All, Pinned, Links and Images, pin clips, and see a skipped password and a masked API key. It never reads the visitor's clipboard.
+
+## Features
+
+- [Search text in screenshots](https://onhandformac.com/features/search-text-in-images): on-device text recognition makes copied images searchable.
+- [Protect API keys](https://onhandformac.com/features/protect-api-keys): recognizes 25+ kinds of keys and tokens, doesn't save them, and clears them from the clipboard after 90 seconds.
+- [Command line](https://onhandformac.com/features/command-line): the `onhand` CLI lets scripts and coding agents search and copy from history.
+
+## Guides
+
+- [Mac clipboard history](https://onhandformac.com/mac-clipboard-history)
+- [Guides](https://onhandformac.com/guides)
+- [Best clipboard managers for Mac](https://onhandformac.com/best-clipboard-managers-for-mac)
+- [Alternatives and comparisons](https://onhandformac.com/alternatives)
+- [Install](https://onhandformac.com/install)
+- [Privacy](https://onhandformac.com/privacy)
