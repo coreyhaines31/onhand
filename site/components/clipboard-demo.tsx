@@ -8,22 +8,15 @@ import {
   CirclePlay,
   Ellipsis,
   Image as ImageIcon,
+  KeyRound,
   Link,
+  LockKeyhole,
   Pin,
   Search,
   X,
 } from "lucide-react";
-import { type CSSProperties, type KeyboardEvent, useState } from "react";
-
-type Clip = {
-  id: number;
-  kind: "text" | "link" | "image";
-  text: string;
-  source: string;
-  minutesAgo: number;
-  pinned: boolean;
-  board?: string;
-};
+import { type CSSProperties, type KeyboardEvent, type ReactNode, useState } from "react";
+import type { Clip, SkippedCopy } from "@/lib/demo-clips";
 
 // The same sample clips as the Mac app's demo mode.
 const initialClips: Clip[] = [
@@ -79,10 +72,36 @@ const initialClips: Clip[] = [
 ];
 
 const filters = ["All", "Pinned", "Links", "Images"];
-const boards = ["Snippets", "Addresses"];
+const defaultBoards = ["Snippets", "Addresses"];
 
 function age(minutes: number) {
-  return minutes === 0 ? "Just now" : `${minutes}m ago`;
+  if (minutes === 0) return "Just now";
+  return minutes < 60 ? `${minutes}m ago` : `${Math.floor(minutes / 60)}h ago`;
+}
+
+function escape(word: string) {
+  return word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function highlight(text: string, words: string[]): ReactNode {
+  if (!words.length) return text;
+  const parts = text.split(new RegExp(`(${words.map(escape).join("|")})`, "gi"));
+  return parts.map((part, index) =>
+    index % 2 ? <mark key={index}>{part}</mark> : part,
+  );
+}
+
+// The line of an image's text that matched, when the match isn't in the row title.
+function imageMatch(clip: Clip, words: string[]) {
+  if (!clip.ocr || !words.length) return null;
+  const title = clip.text.toLocaleLowerCase();
+  if (words.every((word) => title.includes(word))) return null;
+  return (
+    clip.ocr
+      .split("\n")
+      .find((line) => words.some((word) => line.toLocaleLowerCase().includes(word)))
+      ?.trim() ?? null
+  );
 }
 
 function Thumbnail({ clip, copied }: { clip: Clip; copied: boolean }) {
@@ -103,8 +122,19 @@ function Thumbnail({ clip, copied }: { clip: Clip; copied: boolean }) {
   );
 }
 
-export default function ClipboardDemo() {
-  const [clips, setClips] = useState(initialClips);
+type Props = {
+  sample?: Clip[];
+  boards?: string[];
+  skipped?: SkippedCopy[];
+};
+
+export default function ClipboardDemo({
+  sample = initialClips,
+  boards = defaultBoards,
+  skipped = [],
+}: Props) {
+  const [clips, setClips] = useState(sample);
+  const [notice, setNotice] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All");
   const [board, setBoard] = useState<string | null>(null);
@@ -123,7 +153,9 @@ export default function ClipboardDemo() {
         (filter !== "Links" || clip.kind === "link") &&
         (filter !== "Images" || clip.kind === "image") &&
         words.every((word) =>
-          `${clip.text} ${clip.source}`.toLocaleLowerCase().includes(word),
+          `${clip.text} ${clip.ocr ?? ""} ${clip.source}`
+            .toLocaleLowerCase()
+            .includes(word),
         ),
     )
     .sort(
@@ -145,6 +177,7 @@ export default function ClipboardDemo() {
 
   async function copy(clip: Clip) {
     setSelectedID(clip.id);
+    setNotice(null);
     try {
       // Browsers can't put a sample screenshot on the clipboard, so image clips copy their text.
       await navigator.clipboard.writeText(clip.text);
@@ -158,6 +191,7 @@ export default function ClipboardDemo() {
   function chooseFilter(item: string) {
     setFilter(item);
     setBoard(null);
+    setNotice(null);
     setSelectedID(null);
   }
 
@@ -262,9 +296,9 @@ export default function ClipboardDemo() {
           <div className="demo-content">
             {preview.kind === "image" ? (
               <>
-                <div className="demo-shot">{preview.text}</div>
+                <div className="demo-shot">{preview.ocr ?? preview.text}</div>
                 <small>Text in image</small>
-                <p>{preview.text}</p>
+                <p>{preview.ocr ?? preview.text}</p>
               </>
             ) : (
               preview.text
@@ -293,6 +327,7 @@ export default function ClipboardDemo() {
               onChange={(event) => {
                 setQuery(event.target.value);
                 setSelectedID(null);
+                setNotice(null);
               }}
               onKeyDown={handleKey}
               placeholder="Search clipboard history"
@@ -347,48 +382,57 @@ export default function ClipboardDemo() {
           )}
           <div className="demo-list">
             {visible.length ? (
-              visible.map((clip, index) => (
-                <div
-                  className={`demo-row ${clip === selected ? "sel" : ""}`}
-                  key={clip.id}
-                >
-                  <button
-                    className="clip-copy"
-                    onClick={() => copy(clip)}
-                    aria-label={`Copy ${clip.text}`}
+              visible.map((clip, index) => {
+                const match = imageMatch(clip, words);
+                return (
+                  <div
+                    className={`demo-row ${clip === selected ? "sel" : ""}`}
+                    key={clip.id}
                   >
-                    <Thumbnail clip={clip} copied={copiedID === clip.id} />
-                    <span className="clip-text">
-                      <span className={clip.text.includes("()") ? "nm clip" : "nm"}>
-                        {clip.text}
+                    <button
+                      className="clip-copy"
+                      onClick={() => copy(clip)}
+                      aria-label={`Copy ${clip.text}`}
+                    >
+                      <Thumbnail clip={clip} copied={copiedID === clip.id} />
+                      <span className="clip-text">
+                        <span className={clip.text.includes("()") ? "nm clip" : "nm"}>
+                          {highlight(clip.text, words)}
+                        </span>
+                        {match ? (
+                          <small className="sb ocr-match">
+                            Text in image: {highlight(match, words)}
+                          </small>
+                        ) : (
+                          <small className="sb">
+                            {clip.source} · {age(clip.minutesAgo)}
+                            {clip.board && <> · {clip.board}</>}
+                          </small>
+                        )}
                       </span>
-                      <small className="sb">
-                        {clip.source} · {age(clip.minutesAgo)}
-                        {clip.board && <> · {clip.board}</>}
-                      </small>
-                    </span>
-                  </button>
-                  {index < 9 && <kbd className="clip-shortcut">⌘{index + 1}</kbd>}
-                  <button
-                    className="preview-button"
-                    onClick={() => {
-                      setSelectedID(clip.id);
-                      setPreviewID(clip.id);
-                    }}
-                    aria-label={`Preview ${clip.text}`}
-                  >
-                    <ChevronRight size={12} />
-                  </button>
-                  <button
-                    className={`pin-button ${clip.pinned ? "pinned" : ""}`}
-                    aria-label={`${clip.pinned ? "Unpin" : "Pin"} ${clip.text}`}
-                    aria-pressed={clip.pinned}
-                    onClick={() => pin(clip.id)}
-                  >
-                    <Pin size={12} />
-                  </button>
-                </div>
-              ))
+                    </button>
+                    {index < 9 && <kbd className="clip-shortcut">⌘{index + 1}</kbd>}
+                    <button
+                      className="preview-button"
+                      onClick={() => {
+                        setSelectedID(clip.id);
+                        setPreviewID(clip.id);
+                      }}
+                      aria-label={`Preview ${clip.text}`}
+                    >
+                      <ChevronRight size={12} />
+                    </button>
+                    <button
+                      className={`pin-button ${clip.pinned ? "pinned" : ""}`}
+                      aria-label={`${clip.pinned ? "Unpin" : "Pin"} ${clip.text}`}
+                      aria-pressed={clip.pinned}
+                      onClick={() => pin(clip.id)}
+                    >
+                      <Pin size={12} />
+                    </button>
+                  </div>
+                );
+              })
             ) : (
               <div className="demo-empty">
                 {filter === "Pinned" && !query
@@ -400,6 +444,33 @@ export default function ClipboardDemo() {
                     : "Try another word, or the name of an app."}
                 </small>
               </div>
+            )}
+            {filter === "All" && !query && skipped.length > 0 && (
+              <>
+                <div className="demo-group">Not saved</div>
+                {skipped.map((item) => (
+                  <div className="demo-row skipped" key={item.id}>
+                    <button
+                      className="clip-copy"
+                      onClick={() => {
+                        setCopiedID(null);
+                        setNotice("Not in history · Nothing to copy");
+                      }}
+                      aria-label={`${item.kind === "key" ? "Secret key" : "Password"} that On Hand didn’t save`}
+                    >
+                      <span className="ico" aria-hidden="true">
+                        {item.kind === "key" ? <KeyRound size={12} /> : <LockKeyhole size={12} />}
+                      </span>
+                      <span className="clip-text">
+                        <span className="nm masked">{item.masked}</span>
+                        <small className="sb">
+                          {item.detail} · {age(item.minutesAgo)}
+                        </small>
+                      </span>
+                    </button>
+                  </div>
+                ))}
+              </>
             )}
           </div>
         </>
@@ -415,7 +486,9 @@ export default function ClipboardDemo() {
           aria-live="polite"
           className="demo-status"
         >
-          {copyFailed
+          {notice
+            ? notice
+            : copyFailed
             ? "This browser blocked copying."
             : copiedID !== null
               ? "Copied · ⌘V to paste"
