@@ -124,14 +124,14 @@ export const demoSkipped: SkippedCopy[] = [
     id: "password",
     kind: "password",
     masked: "••••••••••••",
-    detail: "Password manager · Marked as a password, not saved",
+    detail: "Password · Not saved",
     minutesAgo: 9,
   },
   {
     id: "key",
     kind: "key",
     masked: "sk_live_••••••••••••••••",
-    detail: "Terminal · Stripe secret key, not saved · Cleared after 90s",
+    detail: "Stripe secret key · Not saved · Cleared in 90s",
     minutesAgo: 15,
   },
 ];
