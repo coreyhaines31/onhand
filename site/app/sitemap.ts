@@ -5,6 +5,7 @@ import { siteUrl } from "@/lib/site";
 
 const paths = [
   "/",
+  "/demo",
   "/mac-clipboard-history",
   "/guides",
   ...guides.map(({ slug }) => `/guides/${slug}`),
