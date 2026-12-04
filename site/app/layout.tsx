@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { preload } from "react-dom";
 import "./brushed/brushed.css";
 import "./brushed/popover.css";
@@ -8,7 +9,6 @@ import "./styles/demo.css";
 import "./styles/home.css";
 import "./styles/longform.css";
 import "./styles/footer.css";
-import SiteAnalytics from "@/components/site-analytics";
 import { siteUrl } from "@/lib/site";
 
 // Self-hosted Barlow from mac-app-kit site-kit (fonts.html). font-display: optional keeps text from shifting.
@@ -51,7 +51,20 @@ export default function RootLayout({
       </head>
       <body className="bx">
         {children}
-        {process.env.VERCEL_ENV === "production" && <SiteAnalytics />}
+        {process.env.VERCEL_ENV === "production" && (
+          <>
+            <Script
+              src="https://tracerkit.com/t.js"
+              data-key="tk_reSNBkS6vAJ2q-uW"
+              strategy="afterInteractive"
+            />
+            <Script
+              src="https://ingest.getuserproof.com/sdk.js"
+              data-site="542c6d00-5847-4cda-84c2-dccc11b80915"
+              strategy="afterInteractive"
+            />
+          </>
+        )}
       </body>
     </html>
   );
