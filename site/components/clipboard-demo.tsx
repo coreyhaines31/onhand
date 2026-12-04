@@ -166,6 +166,7 @@ export default function ClipboardDemo({
   const selected = visible.find((clip) => clip.id === selectedID) ?? visible[0];
 
   function pin(id: number) {
+    setNotice(null);
     setClips((current) =>
       current.map((clip) =>
         clip.id === id
@@ -417,6 +418,7 @@ export default function ClipboardDemo({
                       onClick={() => {
                         setSelectedID(clip.id);
                         setPreviewID(clip.id);
+                        setNotice(null);
                       }}
                       aria-label={`Preview ${clip.text}`}
                     >
