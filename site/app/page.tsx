@@ -5,7 +5,6 @@ import {
   Code2,
   Keyboard,
   LockKeyhole,
-  MousePointerClick,
   Pin,
   Search,
 } from "lucide-react";
@@ -112,13 +111,9 @@ export default function Home() {
                 <ArrowDown size={18} aria-hidden />
                 Download On Hand free
               </a>
-              <a className="bx-btn sec" href="/demo">
-                <MousePointerClick size={18} aria-hidden />
-                Try the live demo
-              </a>
               <a className="bx-btn sec" href={source}>
                 <Code2 size={18} aria-hidden />
-                Read the source
+                View source code
               </a>
             </div>
             <CopyPromptButton text={agentPrompt} />
