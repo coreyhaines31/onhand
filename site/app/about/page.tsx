@@ -42,12 +42,6 @@ export default function About() {
           wanted: it keeps everything on my Mac, skips passwords and keys, and finds any clip in a
           second. And it&apos;s free. The <a href={sourceUrl}>source is on GitHub</a>.
         </p>
-        <h2>The name</h2>
-        <p>
-          When something&apos;s on hand, it&apos;s close by and ready the moment you need it. That&apos;s
-          what On Hand does with everything you copy: it keeps your clips on your Mac, ready to find
-          and copy again.
-        </p>
         <h2>More free Mac apps</h2>
         <p>On Hand is one of a few small, free Mac apps I make. These go well with it:</p>
         <ul>
