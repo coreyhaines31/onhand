@@ -16,6 +16,7 @@ const paths = [
   "/alternatives",
   ...alternatives.map(({ slug }) => `/alternatives/${slug}`),
   "/install",
+  "/about",
   "/privacy",
 ];
 

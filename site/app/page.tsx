@@ -69,7 +69,7 @@ const structuredData = [
     downloadUrl: `${siteUrl}${download}`,
     license: "https://opensource.org/licenses/MIT",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    author: { "@type": "Person", name: "Corey Haines" },
+    author: { "@type": "Person", "@id": "https://corey.co/#person", name: "Corey Haines" },
   },
   {
     "@context": "https://schema.org",
