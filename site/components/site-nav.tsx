@@ -19,6 +19,7 @@ export default function SiteNav({ children }: { children?: ReactNode }) {
             <Link className="nav-demo" href="/demo">
               Live demo
             </Link>
+            <Link href="/about">About</Link>
             <a href={sourceUrl}>
               View source code <ArrowUpRight size={12} aria-hidden />
             </a>

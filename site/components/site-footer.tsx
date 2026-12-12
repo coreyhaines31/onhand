@@ -42,8 +42,11 @@ export default function SiteFooter() {
             <Link href="/alternatives">Compare</Link>
             <Link href="/demo">Live demo</Link>
             <Link href="/install">Install</Link>
+            <Link href="/about">About</Link>
             <Link href="/privacy">Privacy</Link>
             <a href={sourceUrl}>View source code</a>
+            <a href="https://corey.co/">Built by Corey Haines</a>
+            <a href="https://corey.co/projects#mac-apps">More of my projects</a>
           </div>
         </div>
       </footer>
