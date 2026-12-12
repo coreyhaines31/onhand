@@ -42,8 +42,11 @@ export default function About() {
           second. And it&apos;s free. The <a href={sourceUrl}>source is on GitHub</a>.
         </p>
         <h2>The name</h2>
-        {/* TODO(Corey): meaning of the name On Hand. Not stated in the repo, site copy, or vault. */}
-        <p>TODO(Corey): meaning of the name On Hand</p>
+        <p>
+          When something&apos;s on hand, it&apos;s close by and ready the moment you need it. That&apos;s
+          what On Hand does with everything you copy: it keeps your clips on your Mac, ready to find
+          and copy again.
+        </p>
         <h2>More free Mac apps</h2>
         <p>On Hand is one of a few small, free Mac apps I make. These go well with it:</p>
         <ul>
