@@ -5,7 +5,6 @@ import ClipboardDemo from "@/components/clipboard-demo";
 import CopyBlock from "@/components/copy-block";
 import SiteFooter from "@/components/site-footer";
 import SiteNav from "@/components/site-nav";
-import { demoBoards, demoClips, demoSkipped } from "@/lib/demo-clips";
 import { brewCommand } from "@/lib/install";
 import { downloadUrl, sourceUrl } from "@/lib/site";
 
@@ -42,17 +41,20 @@ export default function DemoPage() {
               <span>in your browser.</span>
             </h1>
             <p className="bx-lede">
-              This is the panel you open with ⌘⇧Space, filled with a made-up
-              clipboard history. Search it, switch tabs, and pin clips.
+              Find a charge in a screenshot. Copy the highlighted line into
+              an expense report, then clear the search to explore the other clips.
             </p>
+            <Link className="hero-note" href="/privacy">
+              <LockKeyhole size={16} aria-hidden />
+              On Hand reads images and stores history on your Mac.
+            </Link>
           </div>
           <div className="hero-copy demo-more">
             <ul className="demo-tips">
               <li>
                 <Search size={16} aria-hidden />
                 <span>
-                  Type <b>retainer</b> or <b>OrderList</b> to find a screenshot by
-                  the words inside it.
+                  Replace the search with <b>OrderList</b> to find the line of code in an error screenshot.
                 </span>
               </li>
               <li>
@@ -82,7 +84,7 @@ export default function DemoPage() {
               </a>
               <a className="bx-btn sec" href={sourceUrl}>
                 <Code2 size={18} aria-hidden />
-                Read the source
+                View source code
               </a>
             </div>
             <div className="demo-brew">
@@ -90,7 +92,7 @@ export default function DemoPage() {
               <CopyBlock text={brewCommand} label="Homebrew install command" />
             </div>
             <p className="bx-meta download-note">
-              Free · Apple silicon and Intel · macOS 14+
+              macOS 14+ · Apple silicon and Intel · <Link href="/install">Installation guide</Link>
             </p>
           </div>
           <div className="hero-visual">
@@ -99,7 +101,7 @@ export default function DemoPage() {
               <span className="bx-screw" />
               <span className="bx-screw" />
               <span className="bx-screw" />
-              <ClipboardDemo sample={demoClips} boards={demoBoards} skipped={demoSkipped} />
+              <ClipboardDemo />
             </div>
             <p className="demo-caption">
               A web demo with sample data. It never reads your clipboard. Copy puts

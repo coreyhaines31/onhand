@@ -41,31 +41,7 @@
 .headline span {
   font-weight: 300;
 }
-.agent-install {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  margin-top: 16px;
-  font-size: 14px;
-  color: var(--bx-ink2);
-}
-.agent-install button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--bx-ink2);
-  color: var(--bx-ink);
-  font: 600 13px/1 var(--bx-body);
-}
-.agent-install button:hover {
-  background: rgba(127, 127, 127, 0.12);
-}
-.agent-install a,
+.hero-note:hover,
 .download-note a {
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -74,11 +50,14 @@
   line-height: 1.7;
 }
 .hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-top: 18px;
-  font: 600 12px/1.4 var(--bx-display-caps);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--bx-ink2);
+  font: 600 16px/1.4 var(--bx-body);
+}
+.hero-note svg {
+  flex-shrink: 0;
 }
 .hero-visual {
   min-width: 0;
@@ -99,8 +78,21 @@
   }
 }
 @media (max-width: 520px) {
+  .hero .bx-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero.bx-hero-grid {
+    row-gap: 24px;
+  }
+  .bx-nav, .nav-links {
+    gap: 10px;
+  }
   .nav-links {
-    gap: 16px;
+    font-size: 14px;
+  }
+  .hero h1.bx-badge {
+    letter-spacing: .12em;
   }
   .nav-links a:not(:last-child):not(.nav-demo) {
     display: none;

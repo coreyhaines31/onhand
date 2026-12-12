@@ -4,6 +4,7 @@ export type Clip = {
   text: string;
   /** All the text read from an image clip. Searchable, like in the app. */
   ocr?: string;
+  invoice?: boolean;
   source: string;
   minutesAgo: number;
   pinned: boolean;
@@ -52,6 +53,7 @@ export const demoClips: Clip[] = [
     id: 4,
     kind: "image",
     text: "Northwind Studio · Invoice INV-2048",
+    invoice: true,
     ocr: "Northwind Studio · Invoice INV-2048\nBill to: Example Co.\nDesign retainer, November: $2,400.00\nDue December 18",
     source: "Screenshot",
     minutesAgo: 2,

@@ -225,9 +225,11 @@
   text-underline-offset: 3px;
 }
 .panel-visual {
+  grid-template-columns: minmax(0, 1fr);
   padding: 30px 16px;
 }
 .panel-visual .pop {
+  min-width: 0;
   width: 100%;
   max-width: 360px;
 }

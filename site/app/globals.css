@@ -341,6 +341,10 @@ kbd {
 .document .cta p {
   line-height: 1.6;
 }
+.document .install-download {
+  margin-top: 18px;
+}
+.document .install-download,
 .document .cta .button {
   color: var(--bx-btn-ink);
   text-decoration: none;

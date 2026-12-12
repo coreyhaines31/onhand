@@ -5,14 +5,12 @@ import {
   Code2,
   Keyboard,
   LockKeyhole,
-  MousePointerClick,
   Pin,
   Search,
 } from "lucide-react";
 import ClipboardDemo from "@/components/clipboard-demo";
 import PanelVisual from "@/components/panel-visual";
 import CopyBlock from "@/components/copy-block";
-import CopyPromptButton from "@/components/copy-prompt-button";
 import MakerNote from "@/components/maker-note";
 import MoreApps from "@/components/more-apps";
 import SiteFooter from "@/components/site-footer";
@@ -104,31 +102,25 @@ export default function Home() {
               <span>Find it again.</span>
             </p>
             <p className="bx-lede">
-              Press ⌘⇧Space and search what you’ve copied: text, links,
-              and the words inside screenshots. Your history stays on your Mac.
+              Press ⌘⇧Space to search your clipboard. Find “design retainer”
+              inside a screenshot and paste the charge without retyping it.
             </p>
+            <a className="hero-note" href="/privacy">
+              <LockKeyhole size={16} aria-hidden />
+              History and text recognition stay on your Mac.
+            </a>
             <div className="bx-cta">
               <a className="bx-btn" href={download}>
                 <ArrowDown size={18} aria-hidden />
                 Download On Hand free
               </a>
-              <a className="bx-btn sec" href="/demo">
-                <MousePointerClick size={18} aria-hidden />
-                Try the live demo
-              </a>
               <a className="bx-btn sec" href={source}>
                 <Code2 size={18} aria-hidden />
-                Read the source
+                View source code
               </a>
             </div>
-            <CopyPromptButton text={agentPrompt} />
             <p className="bx-meta download-note">
-              Free · Apple silicon and Intel · macOS 14+
-              <br />
-              Signed and notarized by Apple. <a href="/install">Installation guide</a>
-            </p>
-            <p className="hero-note">
-              No account. No subscription. Stored on your Mac.
+              macOS 14+ · Apple silicon and Intel · <a href="/install">Installation guide</a>
             </p>
           </div>
           <div className="hero-visual">
@@ -140,7 +132,7 @@ export default function Home() {
               <ClipboardDemo />
             </div>
             <p className="demo-caption">
-              Try searching, pinning, or previewing a sample clip.
+              Sample clips only. This demo never reads your clipboard.
             </p>
           </div>
         </section>

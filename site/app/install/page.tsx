@@ -23,14 +23,10 @@ export default function Install() {
           On Hand supports Apple silicon and Intel Macs running macOS 14 or later.
           The app is signed with Developer ID and notarized by Apple.
         </p>
-        <h2>Install the app</h2>
+        <a className="button primary install-download" href={downloadUrl}>Download On Hand free</a>
+        <h2>After downloading</h2>
         <ol>
-          <li>
-            <a href={downloadUrl}>
-              Download On Hand
-            </a>{" "}
-            and unzip it.
-          </li>
+          <li>Open <strong>OnHand.zip</strong> if your browser didn’t unzip it.</li>
           <li>
             Move <strong>On Hand.app</strong> to Applications.
           </li>
@@ -39,9 +35,15 @@ export default function Install() {
             you want to open an app downloaded from the internet.
           </li>
           <li>
-            Choose “Start keeping my clipboard.” Only new copies are captured.
+            Choose “Start keeping my clipboard.” Only new copies are saved, on your Mac.{" "}
+            <Link href="/privacy">Privacy details</Link>
           </li>
         </ol>
+        <p>
+          Try it: copy a screenshot, press <kbd>⌘⇧Space</kbd> and search for a word in it.
+          Press <kbd>⌘O</kbd> to preview, then select and copy the text you need.{" "}
+          <Link href="/features/search-text-in-images">See the steps</Link>
+        </p>
         <h2>Install with Homebrew</h2>
         <CopyBlock text={brewCommand} label="Homebrew install command" />
         <p>It installs the same signed app, which keeps itself up to date.</p>

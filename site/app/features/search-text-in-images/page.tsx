@@ -45,15 +45,16 @@ export default function SearchTextInImages() {
         />
         <h1>Search the text in your screenshots</h1>
         <p className="lede">
-          You copied a screenshot of an order number, an error message, or a slide. Days later you
-          remember a word in it, not when you took it. On Hand finds it by that word.
+          Need a charge for an expense report? Search “design retainer” to find the invoice
+          you copied last week, even if you’ve copied dozens of things since.
         </p>
         <div className="answer">
           <p>
-            <strong>How it works:</strong> when you copy an image, On Hand reads the text in it with
-            Apple’s Vision framework, on your Mac. Search for any word in that text, and the image
-            shows up. Open it to see and copy the text.
+            <strong>On your Mac only.</strong> Apple’s Vision framework reads the words in copied
+            images on your device. On Hand never uploads the image or its text.{" "}
+            <Link href="/privacy">Privacy details</Link>
           </p>
+          <Link href="/demo">Try searching a sample invoice →</Link>
         </div>
 
         <h2>Find a screenshot by what’s in it</h2>
