@@ -26,12 +26,13 @@ export default function About() {
         <p>
           I&apos;m Corey Haines. I run Conversion Factory, a marketing agency for B2B SaaS companies,
           and I write Swipe Files, a newsletter where I break down real-world marketing strategies. I
-          build software products on the side because I can&apos;t help myself, and I make small Mac
-          apps for problems I keep running into myself.
+          also make small Mac apps for problems I keep running into myself, and On Hand is one of
+          them. You can read more about me at <a href="https://corey.co/">corey.co</a>, along with{" "}
+          <a href="https://corey.co/projects">everything I&apos;ve built</a>.
         </p>
         <p>
-          You can read more about me at <a href="https://corey.co/">corey.co</a> and see everything
-          I&apos;ve made at <a href="https://corey.co/projects">corey.co/projects</a>.
+          I care a lot about productivity and efficiency, and about making the most of my time. Small
+          apps like this one are how I win a little of it back.
         </p>
         <h2>Why I built On Hand</h2>
         <p>
