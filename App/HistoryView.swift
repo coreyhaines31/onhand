@@ -17,14 +17,14 @@ struct HistoryView: View {
         Panel(accent: PanelAccent.onHand, fillsHeight: true) {
             fascia
             if !model.preferences.hasStarted {
-                WelcomeView(ready: model.ready) { model.start() }
+                WelcomeView(ready: model.ready, retentionDays: model.preferences.retentionDays) { model.start() }
             } else if let clip = model.clips.first(where: { $0.id == model.previewID }) {
                 ClipDetailView(clip: clip, copied: model.copiedID == clip.id,
                                image: clip.kind == .image ? model.preview(clip) : nil,
                                onCopy: { onCopy(clip) }, onPin: { model.pin(clip) })
             } else {
                 searchBar
-                if model.isPaused { PausedBanner { model.togglePause() } }
+                if model.ready && model.isPaused { PausedBanner { model.togglePause() } }
                 filters
                 history
             }
@@ -64,11 +64,11 @@ struct HistoryView: View {
 
     private var fascia: some View {
         Fascia(nameplate: model.previewID == nil ? "Clips" : "Clip preview",
-               detail: model.isPaused ? "Capture paused" : "Passwords skipped", label: "Clipboard") {
+               detail: captureDetail, label: "Clipboard") {
             ClipSlip(content: slipContent).padding(.top, 8)
         }
         .trailingAccessory {
-            if model.preferences.hasStarted {
+            if model.preferences.hasStarted && model.ready {
                 KeyCap(model.recording ? "pause.fill" : "play.fill",
                        accessibilityLabel: model.recording ? "Pause capture" : "Resume capture") { model.togglePause() }
             }
@@ -78,6 +78,11 @@ struct HistoryView: View {
             KeyCap("chevron.left", accessibilityLabel: "Back to history") { model.previewID = nil }
                 .keyboardShortcut("[", modifiers: .command)
         }
+    }
+
+    private var captureDetail: String {
+        if !model.ready { return "History unavailable" }
+        return model.isPaused ? "Capture paused" : "Password-marked clips skipped"
     }
 
     private var moreMenu: some View {
@@ -102,7 +107,8 @@ struct HistoryView: View {
         let current = model.clips.first { $0.id == model.clipboardClipID }
         let newest = model.clips.filter { !$0.isSent }.max { $0.createdAt < $1.createdAt }
         guard let clip = current ?? newest else {
-            return .empty(model.preferences.hasStarted ? "Nothing copied yet" : "Nothing kept yet")
+            return .empty(model.preferences.hasStarted ? "Nothing copied yet" : "Nothing kept yet",
+                          model.recording ? "Your latest copy will appear here." : "New copies aren’t being saved.")
         }
         return .clip(clip, image: clip.kind == .image ? model.preview(clip) : nil, onClipboard: current != nil)
     }
@@ -127,7 +133,7 @@ struct HistoryView: View {
                          onDelete: { model.deleteBoard($0) },
                          onNew: { newBoard(pinning: nil) })
             }
-        }.padding(.top, 2)
+        }.padding(.top, 6)
     }
 
     private func newBoard(pinning clip: Clip?) {
@@ -139,7 +145,8 @@ struct HistoryView: View {
     private var history: some View {
         Group {
             if model.visibleClips.isEmpty {
-                EmptyHistory(query: model.query, filter: model.filter, board: model.board)
+                EmptyHistory(searching: model.query.contains { !$0.isWhitespace }, filter: model.filter,
+                             board: model.board, paused: model.isPaused, ready: model.ready)
             } else {
                 ScrollViewReader { proxy in
                     ScrollView {
@@ -155,7 +162,8 @@ struct HistoryView: View {
                                         onPreview: { model.selectedID = clip.id; model.previewID = clip.id })
                                     .id(clip.id)
                             }
-                            if model.query.isEmpty, model.filter == "All", model.visibleClips.count < 4 {
+                            if model.recording, model.query.isEmpty, model.filter == "All",
+                               model.visibleClips.count < 4 {
                                 HistoryHint()
                             }
                         }.padding(.horizontal, 6).padding(.top, 2).padding(.bottom, 8)
@@ -169,15 +177,19 @@ struct HistoryView: View {
 
     private var footer: some View {
         let count = model.visibleClips.count
-        let state = model.recording ? "Capturing · On this Mac only" : "Capture paused"
+        let state = model.recording ? "Capturing · On this Mac only" : captureDetail
         return HStack(spacing: 6) {
             StatusLED(model.recording ? .go : .caution)
             Text("\(state) · \(count == 1 ? "1 item" : "\(count) items")")
                 .foregroundStyle(theme.sub).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
             Spacer(minLength: 4)
-            Text(model.copiedID == nil ? "↑↓ select  ↵ copy" : "Copied · ⌘V to paste")
-                .fontWeight(model.copiedID == nil ? .regular : .semibold)
-                .foregroundStyle(model.copiedID == nil ? theme.sub : theme.go).fixedSize()
+            if model.copiedID != nil {
+                Text("Copied · ⌘V to paste").fontWeight(.semibold).foregroundStyle(theme.go).fixedSize()
+                    .accessibilityLabel("Copied. Press Command V to paste.")
+            } else if count > 0 {
+                Text("↑↓ select  ↵ copy").foregroundStyle(theme.sub).fixedSize()
+                    .accessibilityLabel("Use the arrow keys to select a clip and Return to copy.")
+            }
         }
         .font(.system(size: 11))
         .padding(.horizontal, 14).padding(.vertical, 9)
