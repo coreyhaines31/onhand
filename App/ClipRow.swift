@@ -20,7 +20,7 @@ struct ClipRow: View {
     @Environment(\.panelTheme) private var theme
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 4) {
             Button(action: onCopy) {
                 HStack(alignment: .center, spacing: 10) {
                     thumbnail
@@ -32,22 +32,26 @@ struct ClipRow: View {
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
             }.buttonStyle(.plain).help("Copy to clipboard")
-            if let shortcut, hovering || selected {
+            .accessibilityAddTraits(selected ? .isSelected : [])
+            .accessibilityHint("Copies this clip to the clipboard.")
+            if let shortcut {
                 Text("⌘\(shortcut)").font(.system(size: 11)).monospacedDigit().foregroundStyle(theme.sub)
+                    .opacity(hovering || selected ? 1 : 0)
                     .accessibilityHidden(true)
             }
             Button(action: onPreview) {
                 Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
-                    .frame(width: 14, height: 22).contentShape(Rectangle())
+                    .frame(width: 22, height: 22).contentShape(Rectangle())
             }
             .buttonStyle(.plain).foregroundStyle(theme.sub)
-            .help("Preview clip").accessibilityLabel("Preview clip")
+            .help(selected ? "Preview clip (⌘O)" : "Preview clip").accessibilityLabel("Preview clip")
             Button(action: onPin) {
                 Image(systemName: clip.isPinned ? "pin.fill" : "pin").font(.system(size: 11))
                     .foregroundStyle(clip.isPinned ? theme.ink : theme.sub)
-                    .frame(width: 16, height: 22).contentShape(Rectangle())
+                    .frame(width: 22, height: 22).contentShape(Rectangle())
             }
-            .buttonStyle(.plain).opacity(hovering || clip.isPinned || selected ? 1 : 0)
+            .buttonStyle(.plain)
+            .help(clip.isPinned ? "Unpin clip" : "Pin clip so it won’t expire")
             .accessibilityLabel(clip.isPinned ? "Unpin clip" : "Pin clip")
         }
         .padding(.horizontal, 8).padding(.vertical, 7)
@@ -100,8 +104,9 @@ struct ClipRow: View {
             } else if let image {
                 Image(nsImage: image).resizable().scaledToFill()
             } else {
-                Image(systemName: clip.kind == .link ? "link" : "text.alignleft")
+                Image(systemName: clip.kind == .image ? "photo" : (clip.kind == .link ? "link" : "text.alignleft"))
                     .font(.system(size: 10.5, weight: .semibold)).foregroundStyle(theme.ink2)
+                    .accessibilityHidden(true)
             }
         }
         .frame(width: 22, height: 22)
