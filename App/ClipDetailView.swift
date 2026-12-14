@@ -17,6 +17,7 @@ struct ClipDetailView: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Image(systemName: symbol).font(.system(size: 11, weight: .semibold))
+                        .accessibilityHidden(true)
                     Text(clip.kind.rawValue.capitalized)
                         .font(PanelFont.condensed(12, .semibold)).tracking(12 * 0.2).textCase(.uppercase)
                     Spacer()
@@ -29,17 +30,8 @@ struct ClipDetailView: View {
             .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 8)
             ScrollView {
                 Group {
-                    if let image {
-                        VStack(alignment: .leading, spacing: 10) {
-                            Image(nsImage: image).resizable().scaledToFit().accessibilityLabel("Copied image preview")
-                            if let text = clip.recognizedText, !text.isEmpty {
-                                Text("Text in image")
-                                    .font(PanelFont.condensed(10, .semibold)).tracking(2).textCase(.uppercase)
-                                    .foregroundStyle(theme.sub)
-                                Text(text).font(.system(size: 12.5)).textSelection(.enabled)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                            }
-                        }
+                    if clip.kind == .image {
+                        imagePreview
                     } else {
                         Text(String(clip.text.prefix(previewLimit)))
                             .font(.system(size: 12.5)).textSelection(.enabled)
@@ -71,6 +63,28 @@ struct ClipDetailView: View {
             }
             .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 14)
         }
+    }
+
+    private var imagePreview: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if let image {
+                Image(nsImage: image).resizable().scaledToFit().accessibilityLabel("Copied image preview")
+            } else {
+                Label("Image unavailable. Try copying it again from the original app.",
+                      systemImage: "exclamationmark.triangle").font(.callout)
+            }
+            if let text = clip.recognizedText, !text.isEmpty {
+                Text("Text in image")
+                    .font(PanelFont.condensed(11, .semibold)).tracking(2).textCase(.uppercase)
+                    .foregroundStyle(theme.sub).accessibilityAddTraits(.isHeader)
+                Text(text).font(.body).textSelection(.enabled)
+                Text("Select text and press ⌘C. Copy below copies the image.")
+                    .font(.caption).foregroundStyle(theme.sub)
+            } else if image != nil {
+                Text(clip.recognizedText == nil ? "Looking for text in this image…" : "No text available to select.")
+                    .font(.callout).foregroundStyle(theme.sub)
+            }
+        }.frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var byteCount: Int64 { Int64(clip.data.count + clip.text.utf8.count) }

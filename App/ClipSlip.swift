@@ -7,7 +7,7 @@ import SwiftUI
 struct ClipSlip: View {
     enum Content {
         case clip(Clip, image: NSImage?, onClipboard: Bool)
-        case empty(String)
+        case empty(String, String)
     }
 
     let content: Content
@@ -39,11 +39,11 @@ struct ClipSlip: View {
                     .font(.system(size: 11))
                     .foregroundStyle(ink.opacity(0.62))
                     .lineLimit(1)
-            case let .empty(message):
+            case let .empty(message, detail):
                 Text(message)
                     .font(.system(size: 12, design: .monospaced))
                     .foregroundStyle(ink.opacity(0.55))
-                Text("Copy anything and it lands here.")
+                Text(detail)
                     .font(.system(size: 11))
                     .foregroundStyle(ink.opacity(0.62))
             }

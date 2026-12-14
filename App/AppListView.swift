@@ -11,27 +11,33 @@ struct AppListView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(.headline)
-            ScrollView {
-                VStack(spacing: 0) {
+            Text(title).font(.headline).accessibilityAddTraits(.isHeader)
+            if list.isEmpty {
+                Text(emptyText).foregroundStyle(.secondary)
+            } else {
+                ScrollView {
                     ForEach(list.sorted(), id: \.self) { identifier in
                         HStack(spacing: 8) {
                             appIcon(identifier).resizable().frame(width: 18, height: 18)
                                 .accessibilityHidden(true)
                             Text(appName(identifier)).lineLimit(1).help(identifier)
                             Spacer()
-                            Button { remove(identifier) } label: { Image(systemName: "minus.circle") }
-                                .buttonStyle(.borderless).foregroundStyle(.secondary)
-                                .accessibilityLabel("Remove \(appName(identifier))")
-                        }.padding(.vertical, 6)
+                            Button { remove(identifier) } label: {
+                                Image(systemName: "minus.circle").frame(width: 22, height: 22)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.borderless).foregroundStyle(.secondary)
+                            .help("Remove \(appName(identifier)) from this list")
+                            .accessibilityLabel("Remove \(appName(identifier))")
+                        }.padding(.vertical, 4)
                     }
-                    if list.isEmpty {
-                        Text(emptyText).foregroundStyle(.secondary).padding(.vertical, 8)
-                    }
-                }
-            }.frame(height: 135)
+                }.frame(height: 135)
+            }
             Button("Add app…", systemImage: "plus") { choosingApps = true }
+                .help("Select one or more apps to add to this list")
             DisclosureGroup("Edit bundle identifiers") {
+                Text("Enter one bundle identifier per line, for example com.apple.Safari.")
+                    .foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                 TextEditor(text: $identifiers)
                     .font(.system(size: 11, design: .monospaced)).frame(height: 70)
                     .border(.quaternary).accessibilityLabel("\(title): bundle identifiers")

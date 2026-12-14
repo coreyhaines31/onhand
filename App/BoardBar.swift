@@ -16,6 +16,7 @@ struct BoardBar: View {
                 BoardChip(title: "All pinned", selected: selection == nil) { onSelect(nil) }
                 ForEach(boards, id: \.self) { name in
                     BoardChip(title: name, selected: selection == name) { onSelect(name) }
+                        .help("\(name) · Right-click to rename or delete this board")
                         .contextMenu {
                             Button("Rename…") { onRename(name) }
                             Button("Delete Board", role: .destructive) { onDelete(name) }
@@ -42,6 +43,7 @@ private struct BoardChip: View {
                 .foregroundStyle(theme.ink)
                 .lineLimit(1)
                 .padding(.horizontal, 9).padding(.vertical, 3)
+                .frame(minHeight: 22)
                 .background {
                     let shape = RoundedRectangle(cornerRadius: 4)
                     if selected {

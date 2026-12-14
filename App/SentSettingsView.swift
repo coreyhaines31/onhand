@@ -21,14 +21,17 @@ struct SentSettingsView: View {
             if preferences.saveSent {
                 if !model.sentCapture.isTrusted {
                     HStack {
-                        Label("On Hand needs Accessibility access to see what you send.",
-                              systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.orange)
+                        Label {
+                            Text("Allow On Hand in Privacy & Security › Accessibility to save sent messages.")
+                        } icon: {
+                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                        }
                         Spacer()
-                        Button("Open Settings") { openAccessibilitySettings() }
+                        Button("Open System Settings") { openAccessibilitySettings() }
                     }.font(.callout)
                 }
-                AppListView(title: "Save messages sent from these apps", emptyText: "No apps yet",
+                AppListView(title: "Save messages sent from these apps",
+                            emptyText: "Add an app to start saving messages you send from it.",
                             identifiers: $preferences.sentApps)
                     .onChange(of: preferences.sentApps) { model.syncSentCapture() }
                 KeyboardShortcuts.Recorder("Bring back an older message:", name: .recallOlder)
