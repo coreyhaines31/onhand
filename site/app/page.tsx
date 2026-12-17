@@ -1163,6 +1163,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <MakerNote />
       <section className="bx-section" aria-label="Download On Hand">
         <div className="bx-wrap download-row">
           <div>
@@ -1184,7 +1185,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <MakerNote />
       <MoreApps />
       <SiteFooter />
     </main>
